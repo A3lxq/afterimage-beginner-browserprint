@@ -20,7 +20,7 @@ import re
 import sqlite3
 import sys
 
-FLAG_RE = re.compile(r"(HLC\{[0-9a-f]{10}\})")
+FLAG_RE = re.compile(r"(" + re.escape(os.environ.get("FLAG_PREFIX", "HLC")) + r"\{[0-9a-f]{10}\})")
 
 
 def find_flag(text):
